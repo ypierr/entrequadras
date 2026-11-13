@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="surface form-card">
+  <header class="page-heading"><h1>{{ title }}</h1>{% if summary %}<p>{{ summary }}</p>{% endif %}</header>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}{% if form %}{{ form.as_p }}{% endif %}
+    <div class="form-actions"><button class="button primary">{{ submit }}</button><a class="button outline" href="{{ cancel }}">Cancelar</a></div>
+  </form>
+  {% if can_share_link %}
+  <details class="share-tool" data-share-tool data-publish-url="{% url 'create_post' %}">
+    <summary>Compartilhar uma página pelo navegador</summary>
+    <p>Arraste o link para a barra de favoritos. Ao clicar no favorito em outra página, o título e o endereço dela preenchem este formulário.</p>
+    <a class="button outline small" data-bookmarklet>Compartilhar no Entrequadras</a>
+  </details>
+  {% endif %}
+</section>
+{% endblock %}

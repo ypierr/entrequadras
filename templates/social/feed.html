@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}{% if scope == 'salvos' %}Salvos{% else %}Mural{% endif %}{% endblock %}
+{% block content %}
+{% if scope == 'salvos' %}
+<header class="page-heading"><h1>Salvos</h1><p>Publicações que você guardou para depois.</p></header>
+{% else %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="hero-kicker">A REDE DO CAMPUS</p>
+    <h1>Vida entre<br>as aulas.</h1>
+    <p>Descubra o que acontece no campus, encontre gente e compartilhe suas ideias.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<nav class="tabs" aria-label="Filtrar mural">
+  <a class="{% if scope != 'seguindo' and scope != 'em-alta' %}selected{% endif %}" href="?{% if topic %}assunto={{ topic }}{% endif %}">Para você</a>
+  <a class="{% if scope == 'seguindo' %}selected{% endif %}" href="?visao=seguindo{% if topic %}&assunto={{ topic }}{% endif %}">Seguindo</a>
+  <a class="{% if scope == 'em-alta' %}selected{% endif %}" href="?visao=em-alta{% if topic %}&assunto={{ topic }}{% endif %}">Em alta</a>
+</nav>
+{% if scope == 'seguindo' %}<p class="scope-tools"><a href="{% url 'activity' %}">Ver atividade de quem você segue <span aria-hidden="true">→</span></a></p>{% endif %}
+{% if topic %}<p class="filter-note">Filtrando por assunto · <a href="?{% if scope %}visao={{ scope }}{% endif %}">Limpar filtro</a></p>{% endif %}
+<section class="composer surface" aria-label="Criar publicação">
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'create_post' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="composer-main">{% include 'social/avatar.html' with person=user %}<label class="visually-hidden" for="id_body">Publicação</label>{{ post_form.body }}</div>
+      <div class="composer-footer">
+        <details><summary><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg> Anexos e assunto</summary>
+          <div class="composer-fields">{{ post_form.topic.as_field_group }}{{ post_form.image.as_field_group }}{{ post_form.image_alt.as_field_group }}{{ post_form.source_url.as_field_group }}</div>
+        </details>
+        <button class="button primary small" type="submit">Publicar</button>
+      </div>
+    </form>
+  {% else %}
+    <div class="composer-main"><span class="avatar avatar-green"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><a class="guest-compose" href="{% url 'create_post' %}">O que está acontecendo no campus?</a></div>
+    <div class="composer-footer"><a class="attachment-link" href="{% url 'create_post' %}"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg> Adicionar imagem</a><a class="button primary small" href="{% url 'create_post' %}">Publicar</a></div>
+  {% endif %}
+</section>
+{% endif %}
+<details class="mobile-topics">
+  <summary>Assuntos do campus</summary>
+  <nav aria-label="Filtrar por assunto">
+    {% for key,label in topics %}<a class="topic-pill {{ key }}" href="{% url 'feed' %}?assunto={{ key }}{% if scope and scope != 'salvos' %}&visao={{ scope }}{% endif %}">{{ label }}</a>{% endfor %}
+  </nav>
+</details>
+<div class="post-list">
+  {% for post in page %}
+    {% include 'social/post.html' %}
+  {% empty %}
+    <div class="surface empty"><h2>Nenhuma publicação por aqui</h2><p>{% if scope == 'salvos' %}Use o ícone de marcador para guardar uma publicação.{% else %}Explore outros assuntos ou comece uma conversa no mural.{% endif %}</p></div>
+  {% endfor %}
+</div>
+{% include 'social/pagination.html' with load_more=True %}
+{% endblock %}
+{% block right_rail %}
+<aside class="right-rail">
+  <section class="surface side-card">
+    <h2>Assuntos do campus</h2>
+    <nav class="topic-links" aria-label="Assuntos">
+      {% for key,label in topics %}<a class="{% if topic == key %}topic-current{% endif %}" href="{% url 'feed' %}?assunto={{ key }}{% if scope and scope != 'salvos' %}&visao={{ scope }}{% endif %}"><span class="topic-hash {{ key }}">#</span><span>{{ label }}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>{% endfor %}
+    </nav>
+  </section>
+  {% if suggestions %}
+  <section class="surface side-card people-card">
+    <h2>Gente do campus</h2>
+    {% for person in suggestions %}
+      <div class="suggestion">
+        <a class="person" href="{% url 'profile' person.username %}">{% include 'social/avatar.html' %}<span><strong>{{ person.display_name }}</strong><small>{{ person.course|default:person.username }}</small></span></a>
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'follow' person.username %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="button outline small" aria-label="Seguir {{ person.display_name }}">Seguir</button></form>
+        {% else %}
+          <a class="button outline small" href="{% url 'profile' person.username %}">Ver perfil</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+    <a class="explore-more" href="{% url 'explore' %}">Explorar pessoas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+  {% endif %}
+  <p class="rail-footer">Entrequadras · Projeto acadêmico</p>
+</aside>
+{% endblock %}

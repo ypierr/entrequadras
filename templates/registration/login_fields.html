@@ -1,0 +1,7 @@
+<section class="surface form-card auth-card">
+  <header class="page-heading"><h1>Entre no Entrequadras</h1><p>Use seu nome de usuário ou e-mail.</p></header>
+  <form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button primary">Entrar</button></form>
+  {% if google_enabled %}<form class="google-login" action="{% url 'google_login' %}{% if next %}?next={{ next|urlencode }}{% endif %}" method="post">{% csrf_token %}<button class="button outline" type="submit">Entrar com Google</button></form>{% endif %}
+  <p><a href="{% url 'password_reset' %}">Esqueci minha senha</a></p>
+  <p>Primeira vez por aqui? <a href="{% url 'register' %}">Criar conta</a></p>
+</section>

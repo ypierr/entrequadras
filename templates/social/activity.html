@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Atividade{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'feed' %}?visao=seguindo">← Voltar a Seguindo</a>
+<header class="page-heading"><h1>Atividade</h1><p>Interações de quem você segue.</p></header>
+<div class="surface people-list">
+  {% for item in page %}
+    <div class="person">
+      {% include 'social/avatar.html' with person=item.actor %}
+      <span><a href="{% url 'profile' item.actor.username %}"><strong>{{ item.actor.display_name }}</strong></a>
+      {% if item.kind == 'like' %}curtiu <a href="{% url 'post_detail' item.post_id %}">uma publicação</a>.
+      {% elif item.kind == 'comment' %}comentou em <a href="{% url 'post_detail' item.post_id %}">uma publicação</a>.
+      {% else %}começou a seguir <a href="{% url 'profile' item.recipient.username %}">{{ item.recipient.display_name }}</a>.{% endif %}
+      <small>{{ item.created|date:"d/m H:i" }}</small></span>
+    </div>
+  {% empty %}<p>Nenhuma interação recente de quem você segue.</p>{% endfor %}
+</div>
+{% include 'social/pagination.html' %}
+{% endblock %}

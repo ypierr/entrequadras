@@ -1,0 +1,37 @@
+{% load static %}
+<article class="surface post" id="post-{{ post.pk }}">
+  <header class="post-header">
+    <a class="person" href="{% url 'profile' post.author.username %}">
+      {% include 'social/avatar.html' with person=post.author %}
+      <span><strong>{{ post.author.display_name }}</strong><small>@{{ post.author.username }} <span aria-hidden="true">·</span> <time datetime="{{ post.created|date:'c' }}">{{ post.created|date:"d M" }}</time></small></span>
+    </a>
+    <a class="topic-pill {{ post.topic }}" href="{% url 'feed' %}?assunto={{ post.topic }}">{{ post.get_topic_display }}</a>
+  </header>
+  {% if post.body %}<p class="post-body">{{ post.body }}</p>{% endif %}
+  {% if post.image or post.demo_image %}
+    <a class="post-image" href="{% url 'post_detail' post.pk %}" aria-label="Abrir publicação de {{ post.author.display_name }}">
+      {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.image_alt }}" loading="lazy">{% else %}<img src="{% static post.demo_image %}" alt="{{ post.image_alt }}" loading="lazy">{% endif %}
+    </a>
+  {% endif %}
+  {% if post.source_url %}<p class="source"><a href="{{ post.source_url }}" rel="ugc nofollow noopener noreferrer" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> Abrir link de origem</a></p>{% endif %}
+  <footer class="post-actions">
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'reaction' post.pk 'curtir' %}" data-reaction>{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}#post-{{ post.pk }}"><input type="hidden" name="state" value="{% if post.liked %}off{% else %}on{% endif %}"><button class="action {% if post.liked %}active{% endif %}" aria-pressed="{{ post.liked|yesno:'true,false' }}" aria-label="Curtir"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span data-count>{{ post.like_total }}</span></button></form>
+    {% else %}<a class="action" href="{% url 'login' %}?next={% url 'post_detail' post.pk %}" aria-label="Entrar para curtir"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>{{ post.like_total }}</a>{% endif %}
+    <a class="action" href="{% url 'post_detail' post.pk %}#comentarios" aria-label="Comentários"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>{{ post.comment_total }}</a>
+    <span class="action view-count" aria-label="{{ post.views }} visualizações"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>{{ post.views }}</span>
+    <div class="post-actions-end">
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'reaction' post.pk 'salvar' %}" data-reaction>{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}#post-{{ post.pk }}"><input type="hidden" name="state" value="{% if post.saved %}off{% else %}on{% endif %}"><button class="action {% if post.saved %}active{% endif %}" aria-pressed="{{ post.saved|yesno:'true,false' }}" aria-label="Salvar"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button></form>
+      {% endif %}
+      <details class="post-menu"><summary class="action" aria-label="Opções da publicação"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></summary>
+        <div>
+          <a href="{% url 'post_detail' post.pk %}">Abrir publicação</a>
+          <button type="button" data-share="{% url 'post_detail' post.pk %}">Copiar link</button>
+          {% if user == post.author %}<a href="{% url 'edit_post' post.pk %}">Editar</a><a href="{% url 'delete_post' post.pk %}">Excluir</a>
+          {% elif user.is_authenticated %}<a href="{% url 'report_post' post.pk %}">Denunciar</a>{% endif %}
+        </div>
+      </details>
+    </div>
+  </footer>
+</article>

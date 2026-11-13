@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ partner.display_name }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'inbox' %}">← Voltar às mensagens</a>
+<section class="surface conversation">
+  <header class="thread-header"><a class="person" href="{% url 'profile' partner.username %}">{% include 'social/avatar.html' with person=partner %}<span><strong>{{ partner.display_name }}</strong><small>@{{ partner.username }}</small></span></a></header>
+  <div class="thread">
+  {% for item in page.object_list reversed %}<article class="bubble {% if item.sender == user %}mine{% endif %}"><strong>{{ item.sender.display_name }}</strong><p>{{ item.body }}</p><small>{{ item.created|date:"d/m H:i" }}</small></article>
+  {% empty %}<p class="muted">Envie a primeira mensagem.</p>{% endfor %}
+  </div>
+  {% include 'social/pagination.html' %}
+  <form method="post" class="thread-form">{% csrf_token %}{{ form.as_p }}<button class="button primary small">Enviar</button></form>
+</section>
+{% endblock %}

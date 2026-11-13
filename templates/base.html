@@ -1,0 +1,64 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#231a32">
+  <title>{% block title %}Mural{% endblock %} · Entrequadras</title>
+  <link rel="stylesheet" href="{% static 'social/site.css' %}">
+  <script src="{% static 'social/site.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+  {% include 'social/icons.html' %}
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{% url 'feed' %}"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-mark"/></svg></span>entre<span>quadras</span></a>
+      <form class="global-search" method="get" action="{% url 'explore' %}" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input name="q" type="search" aria-label="Buscar pessoas e publicações" placeholder="Buscar no campus…" value="{{ query }}">
+      </form>
+      <div class="top-actions">
+        <a class="icon-button mobile-search" href="{% url 'explore' %}" aria-label="Explorar"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></a>
+        {% if user.is_authenticated %}
+          <a class="icon-button top-bell" href="{% url 'notifications' %}" aria-label="Notificações{% if unread_notifications %} ({{ unread_notifications }} novas){% endif %}"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>{% if unread_notifications %}<span class="unread-dot"></span>{% endif %}</a>
+          <a class="account-link" href="{% url 'profile' user.username %}" aria-label="Meu perfil">{% include 'social/avatar.html' with person=user %}<span>{{ user.display_name }}</span></a>
+        {% else %}
+          <a class="top-login" href="{% url 'login' %}">Entrar</a>
+          <a class="button primary small top-register" href="{% url 'register' %}">Criar conta</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <div class="layout {% block layout_class %}{% endblock %}">
+    {% block sidebar %}
+    <aside class="left-rail">
+      <nav class="main-nav" aria-label="Menu principal">
+        {% with route=request.resolver_match.url_name %}
+        <a class="{% if route == 'feed' and scope != 'salvos' %}current{% endif %}" href="{% url 'feed' %}"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Mural</span></a>
+        <a class="{% if route == 'explore' %}current{% endif %}" href="{% url 'explore' %}"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><span>Explorar</span></a>
+        <a class="{% if route == 'inbox' or route == 'conversation' %}current{% endif %}" href="{% url 'inbox' %}"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Mensagens</span></a>
+        <a class="{% if route == 'notifications' %}current{% endif %}" href="{% url 'notifications' %}"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Notificações</span>{% if unread_notifications %}<span class="nav-count">{{ unread_notifications }}</span>{% endif %}</a>
+        <a class="{% if scope == 'salvos' %}current{% endif %}" href="{% url 'feed' %}?visao=salvos"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Salvos</span></a>
+        {% endwith %}
+      </nav>
+      <a class="button primary rail-publish" href="{% url 'create_post' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Publicar</a>
+      {% if user.is_authenticated %}
+      <div class="rail-account">
+        <a class="rail-person" href="{% url 'profile' user.username %}">{% include 'social/avatar.html' with person=user %}<span><strong>{{ user.display_name }}</strong><small>@{{ user.username }}</small></span></a>
+        <a href="{% url 'edit_profile' %}">Editar perfil</a>
+        <a href="{% url 'password_change' %}">Alterar senha</a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button" type="submit">Sair</button></form>
+      </div>
+      {% endif %}
+    </aside>
+    {% endblock %}
+    <main id="conteudo">
+      {% if messages %}<div class="flashes" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    {% block right_rail %}{% endblock %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ member.display_name }}{% endblock %}
+{% block content %}
+<section class="surface profile-card">
+  <div class="profile-cover"></div>
+  <div class="profile-content">
+    <div class="profile-row">
+      {% include 'social/avatar.html' with person=member %}
+      <div class="form-actions">
+      {% if user == member %}
+        <a class="button outline small" href="{% url 'edit_profile' %}">Editar perfil</a>
+        <a class="button outline small" href="{% url 'password_change' %}">Senha</a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button outline small">Sair</button></form>
+      {% elif user.is_authenticated %}
+        <a class="button outline small" href="{% url 'conversation' member.username %}">Mensagem</a>
+        <form method="post" action="{% url 'follow' member.username %}">{% csrf_token %}<input type="hidden" name="state" value="{% if following %}off{% else %}on{% endif %}"><button class="button primary small">{% if following %}Deixar de seguir{% else %}Seguir{% endif %}</button></form>
+      {% else %}<a class="button primary small" href="{% url 'login' %}?next={{ request.path|urlencode }}">Entrar para seguir</a>{% endif %}
+      </div>
+    </div>
+    <h1>{{ member.display_name }}</h1>
+    <p class="muted">@{{ member.username }}{% if member.course %} · {{ member.course }}{% endif %}</p>
+    {% if member.bio %}<p>{{ member.bio }}</p>{% endif %}
+    <div class="profile-stats"><span><strong>{{ follower_count }}</strong> seguidores</span><span><strong>{{ following_count }}</strong> seguindo</span></div>
+  </div>
+</section>
+<h2 class="section-heading">Publicações</h2>
+<div class="post-list">{% for post in page %}{% include 'social/post.html' %}{% empty %}<p class="surface empty">Ainda sem publicações.</p>{% endfor %}</div>
+{% include 'social/pagination.html' %}
+{% endblock %}

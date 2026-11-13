@@ -1,0 +1,3 @@
+<span class="avatar avatar-{{ person.id|divisibleby:3|yesno:'green,purple' }}{% if person.id|divisibleby:2 %} avatar-peach{% endif %}">
+  {% if person.avatar %}<img src="{{ person.avatar.url }}" alt="">{% else %}{{ person.display_name|slice:":1"|upper }}{% endif %}
+</span>

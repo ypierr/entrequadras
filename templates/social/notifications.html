@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Notificações{% endblock %}
+{% block content %}
+<header class="page-heading heading-row"><h1>Notificações</h1>{% if unread_notifications %}<form action="{% url 'mark_read' %}" method="post">{% csrf_token %}<button class="button outline small">Marcar como lidas</button></form>{% endif %}</header>
+<div class="surface people-list">
+  {% for item in page %}
+    <a class="person notification {% if not item.read %}unread{% endif %}" href="{% if item.post_id %}{% url 'post_detail' item.post_id %}{% else %}{% url 'profile' item.actor.username %}{% endif %}">
+      {% include 'social/avatar.html' with person=item.actor %}<span><strong>{{ item.actor.display_name }}</strong> {{ item.get_kind_display }}.<small>{{ item.created|date:"d/m H:i" }}{% if not item.read %} · Nova{% endif %}</small></span>
+    </a>
+  {% empty %}<p>Você ainda não tem notificações.</p>{% endfor %}
+</div>
+{% include 'social/pagination.html' %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Mensagens{% endblock %}
+{% block content %}
+<header class="page-heading heading-row"><h1>Mensagens</h1><a class="button primary small" href="{% url 'explore' %}">Encontrar pessoas</a></header>
+<div class="surface people-list">
+  {% for partner,item in threads %}<a class="person" href="{% url 'conversation' partner.username %}">{% include 'social/avatar.html' with person=partner %}<span><strong>{{ partner.display_name }}</strong><small>{{ item.body|truncatechars:75 }}</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  {% empty %}<p>Abra o perfil de alguém e use o botão Mensagem para começar.</p>{% endfor %}
+</div>
+{% endblock %}

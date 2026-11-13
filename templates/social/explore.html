@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Explorar{% endblock %}
+{% block content %}
+<header class="page-heading"><h1>Explorar</h1><p>Busque pessoas e publicações do campus.</p></header>
+<form class="surface search-panel" action="{% url 'explore' %}">
+  <input type="search" name="q" value="{{ query }}" placeholder="Nome, curso ou assunto" aria-label="Termo de busca">
+  <button class="button primary">Buscar</button>
+</form>
+<h2 class="section-heading">Pessoas</h2>
+<section class="surface people-list">
+  {% for person in people %}<a class="person" href="{% url 'profile' person.username %}">{% include 'social/avatar.html' %}<span><strong>{{ person.display_name }}</strong><small>@{{ person.username }}{% if person.course %} · {{ person.course }}{% endif %}</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  {% empty %}<p>Nenhuma pessoa encontrada.</p>{% endfor %}
+</section>
+<h2 class="section-heading">Publicações</h2>
+<div class="post-list">{% for post in page %}{% include 'social/post.html' %}{% empty %}<p class="surface empty">Nenhuma publicação encontrada.</p>{% endfor %}</div>
+{% include 'social/pagination.html' %}
+{% endblock %}

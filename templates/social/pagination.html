@@ -1,0 +1,7 @@
+{% if page.has_other_pages %}
+<nav class="pagination" aria-label="Paginação"{% if load_more %} data-pager{% endif %}>
+  {% if page.has_previous %}<a class="button outline small" href="{% querystring page=page.previous_page_number %}">Anterior</a>{% endif %}
+  <span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="button outline small" href="{% querystring page=page.next_page_number %}"{% if load_more %} data-load-more{% endif %}>{% if load_more %}Carregar mais{% else %}Próxima{% endif %}</a>{% endif %}
+</nav>
+{% endif %}

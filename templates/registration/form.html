@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block layout_class %}auth-layout{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block content %}
+<section class="surface form-card auth-card">
+  <header class="page-heading"><h1>{{ title }}</h1>{% if summary %}<p>{{ summary }}</p>{% endif %}</header>
+  {% if form and not hide_form %}
+  <form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button primary">{{ submit }}</button></form>
+  {% endif %}
+  {% block auth_links %}{% if register %}<p>Já tem conta? <a href="{% url 'login' %}">Entrar</a></p>{% endif %}{% endblock %}
+</section>
+{% endblock %}

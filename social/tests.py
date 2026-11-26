@@ -187,6 +187,29 @@ class SocialFlows(TestCase):
         self.assertEqual(self.client.get(reverse("feed") + "?page=2").status_code, 200)
 
 
+    def test_compact_header_exposes_publish_and_profile_links(self):
+        self.client.force_login(self.beto)
+        saved = self.client.get(reverse("feed") + "?visao=salvos")
+        self.assertContains(saved, 'name="viewport" content="width=device-width, initial-scale=1"')
+        self.assertContains(saved, 'class="icon-button mobile-publish"')
+        self.assertContains(saved, 'aria-label="Criar publicação"')
+        self.assertContains(saved, reverse("profile", args=[self.beto.username]))
+        self.assertContains(self.client.get(reverse("inbox")), 'class="icon-button mobile-publish"')
+
+    def test_public_page_does_not_offer_compact_publish_without_login(self):
+        self.assertNotContains(self.client.get(reverse("feed")), 'class="icon-button mobile-publish"')
+
+    def test_mobile_menu_css_is_not_stretched_over_the_page(self):
+        from pathlib import Path
+        from django.contrib.staticfiles import finders
+        css_file = finders.find("social/site.css")
+        self.assertIsNotNone(css_file)
+        css = Path(css_file).read_text(encoding="utf-8")
+        self.assertIn(".layout > .left-rail", css)
+        self.assertIn("inset: auto 0 0 0;", css)
+        self.assertIn("padding-bottom: env(safe-area-inset-bottom", css)
+
+
 class DemoSeedTests(TestCase):
     def test_seed_is_repeatable_and_has_coherent_interactions(self):
         from io import StringIO

@@ -22,6 +22,7 @@
       <div class="top-actions">
         <a class="icon-button mobile-search" href="{% url 'explore' %}" aria-label="Explorar"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></a>
         {% if user.is_authenticated %}
+          <a class="icon-button mobile-publish" href="{% url 'create_post' %}" aria-label="Criar publicação" title="Criar publicação"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></a>
           <a class="icon-button top-bell" href="{% url 'notifications' %}" aria-label="Notificações{% if unread_notifications %} ({{ unread_notifications }} novas){% endif %}"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>{% if unread_notifications %}<span class="unread-dot"></span>{% endif %}</a>
           <a class="account-link" href="{% url 'profile' user.username %}" aria-label="Meu perfil">{% include 'social/avatar.html' with person=user %}<span>{{ user.display_name }}</span></a>
         {% else %}

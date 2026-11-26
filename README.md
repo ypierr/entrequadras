@@ -73,3 +73,13 @@ Veja os **[12 cenários de teste práticos](docs/CENARIOS-TESTE.md)** para compr
 A suíte agora cobre **15 testes automatizados** com verificação de permissões, exclusão de comentários, preparação dos exemplos e segurança de redirecionamento. O workflow [Testes do Entrequadras](.github/workflows/tests.yml) foi adicionado para rodar validações no GitHub Actions em novas alterações da `main` e pull requests (sujeito às permissões do repositório).
 
 A versão é um **protótipo acadêmico funcional em ambiente local**. Não inclui hospedagem pública, entrega automática de e-mail sem SMTP, login Google sem credenciais OAuth ou mensagens em tempo real. Antes de disponibilizar publicamente, é necessário configurar segurança de produção, hospedagem, backups, moderação e política de privacidade.
+
+
+## Interface responsiva em janelas minimizadas
+
+A interface mantém o mural visível e adapta a navegação automaticamente ao tamanho da janela.
+Em larguras até **660 px**, o menu passa para o rodapé e os atalhos de busca, publicação e perfil ficam no cabeçalho, sem ocupar o espaço do conteúdo. Em telas ainda menores, textos, cartões, formulários e espaçamentos se ajustam para evitar rolagem horizontal.
+
+- Veja [Responsividade e testes em janelas minimizadas](docs/RESPONSIVIDADE.md) para as resoluções e o roteiro de conferência.
+- Os fluxos de conta, publicações, mensagens, comentários, notificações e salvos continuam preservados.
+- Execute `python manage.py test` com o ambiente virtual ativado para conferir também os testes regressivos do cabeçalho móvel e do CSS.

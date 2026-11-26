@@ -45,6 +45,12 @@ py -m venv .venv
 
 ## Roteiro de demonstração
 
+O roteiro completo e atualizado está em [CENARIOS-TESTE.md](CENARIOS-TESTE.md). Para usar a conta fictícia de demonstração `rafa.demo` com publicações, conversas e notificações já preenchidas, gere uma senha local (ela aparece apenas no terminal):
+
+```powershell
+.\.venv\Scripts\python.exe manage.py seed_demo --reset-demo-password
+```
+
 1. Abra o mural. Clique em **Criar conta** e cadastre um usuário com e-mail fictício, como um endereço com final `@example.com`.
 2. Abra outra janela anônima e crie uma segunda conta. Você também pode usar um perfil fictício já exibido em **Explorar** para testar seguir e abrir uma conversa.
 3. Publique um texto com foto e descrição. Na outra conta, siga o autor, curta, comente e salve.

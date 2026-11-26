@@ -130,3 +130,109 @@ class SocialFlows(TestCase):
         client.force_login(self.beto)
         self.assertEqual(client.post(reverse("reaction", args=[self.post.pk, "curtir"])).status_code, 403)
         self.assertFalse(self.post.likes.exists())
+
+
+    def test_comment_delete_is_restricted_to_its_author(self):
+        self.client.force_login(self.beto)
+        self.client.post(reverse("add_comment", args=[self.post.pk]), {
+            "body": "Comentário para testar exclusão."
+        })
+        comment = Comment.objects.get(post=self.post, author=self.beto)
+        self.client.force_login(self.carla)
+        response = self.client.post(reverse("delete_comment", args=[comment.pk]))
+        self.assertEqual(response.status_code, 404)
+        self.assertTrue(Comment.objects.filter(pk=comment.pk).exists())
+        self.client.force_login(self.beto)
+        response = self.client.post(reverse("delete_comment", args=[comment.pk]))
+        self.assertRedirects(response, reverse("post_detail", args=[self.post.pk]) + "#comentarios")
+        self.assertFalse(Comment.objects.filter(pk=comment.pk).exists())
+
+    def test_private_actions_redirect_to_login_and_external_next_is_rejected(self):
+        for url in (reverse("inbox"), reverse("notifications"), reverse("create_post")):
+            self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.force_login(self.beto)
+        response = self.client.post(
+            reverse("reaction", args=[self.post.pk, "salvar"]),
+            {"next": "https://example.org/redirect"},
+        )
+        self.assertRedirects(response, reverse("post_detail", args=[self.post.pk]))
+
+    def test_profile_edit_persists_and_other_profiles_are_not_editable(self):
+        self.client.force_login(self.beto)
+        response = self.client.post(reverse("edit_profile"), {
+            "first_name": "Beto", "last_name": "Silva",
+            "course": "Sistemas", "bio": "Estudando desenvolvimento web.",
+        })
+        self.assertRedirects(response, reverse("profile", args=[self.beto.username]))
+        self.beto.refresh_from_db()
+        self.assertEqual(self.beto.course, "Sistemas")
+        self.assertContains(self.client.get(reverse("profile", args=["alice"])), "alice")
+
+    def test_invalid_post_does_not_create_empty_publication(self):
+        self.client.force_login(self.beto)
+        response = self.client.post(reverse("create_post"), {
+            "body": "", "topic": Topic.CAMPUS,
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Escreva algo")
+        self.assertEqual(Post.objects.count(), 1)
+
+    def test_feed_and_pagination_render(self):
+        for n in range(10):
+            Post.objects.create(author=self.alice, body=f"Mensagem de teste {n}", topic=Topic.STUDY)
+        first_page = self.client.get(reverse("feed"))
+        self.assertEqual(first_page.status_code, 200)
+        self.assertContains(first_page, "Seu espaço no campus")
+        self.assertContains(first_page, "Carregar mais")
+        self.assertEqual(self.client.get(reverse("feed") + "?page=2").status_code, 200)
+
+
+class DemoSeedTests(TestCase):
+    def test_seed_is_repeatable_and_has_coherent_interactions(self):
+        from io import StringIO
+        from django.core.management import call_command
+
+        output = StringIO()
+        call_command("seed_demo", stdout=output)
+        self.assertIn("Comunidade fictícia pronta", output.getvalue())
+        self.assertEqual(Member.objects.count(), 9)
+        self.assertEqual(Post.objects.count(), 15)
+        self.assertEqual(DirectMessage.objects.count(), 7)
+        self.assertEqual(Follow.objects.count(), 11)
+        self.assertGreater(Comment.objects.count(), 10)
+        self.assertGreater(Notification.objects.count(), 10)
+
+        rafa = Member.objects.get(username="rafa.demo")
+        self.assertTrue(rafa.has_usable_password())
+        self.assertTrue(DirectMessage.objects.filter(recipient=rafa).exists())
+        self.assertGreater(rafa.saved_posts.count(), 0)
+
+        self.client.force_login(rafa)
+        self.assertContains(self.client.get(reverse("inbox")), "Caio")
+        self.assertContains(self.client.get(reverse("notifications")), "começou a seguir")
+        self.assertContains(self.client.get(reverse("feed") + "?visao=salvos"), "mapa colaborativo")
+        self.assertContains(self.client.get(reverse("feed")), "mostra-projetos.svg")
+
+        totals = [
+            model.objects.count() for model in
+            (Member, Post, Comment, DirectMessage, Follow, Notification)
+        ]
+        call_command("seed_demo", stdout=StringIO())
+        self.assertEqual(totals, [
+            model.objects.count() for model in
+            (Member, Post, Comment, DirectMessage, Follow, Notification)
+        ])
+
+    def test_seed_does_not_overwrite_existing_user_with_same_name(self):
+        from io import StringIO
+        from django.core.management import call_command, CommandError
+
+        Member.objects.create_user(
+            username="rafa.demo", email="outra-conta@example.com",
+            password="senha-nao-substituir-100!",
+        )
+        with self.assertRaises(CommandError):
+            call_command("seed_demo", stdout=StringIO())
+        user = Member.objects.get(username="rafa.demo")
+        self.assertTrue(user.check_password("senha-nao-substituir-100!"))
+        self.assertEqual(Post.objects.count(), 0)

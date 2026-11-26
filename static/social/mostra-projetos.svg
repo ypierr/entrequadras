@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Mostra de projetos acadêmicos</title>
+<desc id="descricao">Arte fictícia de uma mostra universitária em tons roxos, verde e creme.</desc>
+<rect width="1000" height="440" fill="#f6f1ff"/>
+<rect x="0" y="0" width="19" height="440" fill="#573986"/>
+<circle cx="826" cy="175" r="123" fill="#e6fc90"/>
+<circle cx="826" cy="175" r="77" fill="#573986"/>
+<rect x="752" y="126" width="149" height="96" rx="9" fill="#f6f1ff" transform="rotate(-9 826 175)"/>
+<rect x="777" y="145" width="98" height="8" rx="4" fill="#b79bdc" transform="rotate(-9 826 175)"/>
+<rect x="777" y="171" width="75" height="8" rx="4" fill="#573986" transform="rotate(-9 826 175)"/>
+<rect x="777" y="195" width="90" height="8" rx="4" fill="#573986" transform="rotate(-9 826 175)"/>
+<text x="65" y="77" fill="#573986" font-family="Arial, sans-serif" font-weight="bold" font-size="21" letter-spacing="3">ENTREQUADRAS  /  PROJETO ACADÊMICO</text>
+<text x="65" y="156" fill="#271c34" font-family="Arial, sans-serif" font-weight="bold" font-size="67">MOSTRA DE</text>
+<text x="65" y="226" fill="#271c34" font-family="Arial, sans-serif" font-weight="bold" font-size="67">PROJETOS</text>
+<rect x="65" y="265" width="488" height="4" fill="#b79bdc"/>
+<text x="65" y="318" fill="#50435e" font-family="Arial, sans-serif" font-size="29">Protótipos, ideias e aprendizado coletivo.</text>
+<text x="65" y="377" fill="#573986" font-family="Arial, sans-serif" font-size="20">Exemplo visual fictício para a comunidade</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Oficina de Git para iniciantes</title>
+<desc id="descricao">Cartaz ilustrativo com janela de terminal e tema roxo e verde claro.</desc>
+<rect width="1000" height="440" fill="#322344"/>
+<rect width="1000" height="14" fill="#e6fc90"/>
+<text x="60" y="75" font-family="Arial,sans-serif" font-size="23" font-weight="bold" letter-spacing="3" fill="#e6fc90">TECNOLOGIA  /  COMUNIDADE</text>
+<text x="60" y="159" font-family="Arial,sans-serif" font-size="73" font-weight="bold" fill="#ffffff">OFICINA</text>
+<text x="60" y="235" font-family="Arial,sans-serif" font-size="73" font-weight="bold" fill="#ffffff">DE GIT</text>
+<text x="60" y="296" font-family="Arial,sans-serif" font-size="30" fill="#dfd0ee">Na prática, do primeiro commit ao merge.</text>
+<text x="60" y="371" font-family="Arial,sans-serif" font-size="20" fill="#e6fc90">Atividade fictícia para demonstração</text>
+<rect x="617" y="94" width="324" height="265" rx="13" fill="#eee8f5"/>
+<rect x="617" y="94" width="324" height="36" rx="12" fill="#9f8ab8"/>
+<circle cx="642" cy="113" r="6" fill="#573986"/>
+<circle cx="663" cy="113" r="6" fill="#573986"/>
+<circle cx="684" cy="113" r="6" fill="#573986"/>
+<text x="640" y="173" font-family="Consolas,monospace" font-size="21" fill="#573986">$ git status</text>
+<text x="640" y="220" font-family="Consolas,monospace" font-size="19" fill="#3b3450">On branch main</text>
+<text x="640" y="264" font-family="Consolas,monospace" font-size="20" fill="#573986">$ git add .</text>
+<rect x="637" y="291" width="214" height="35" rx="7" fill="#e6fc90"/>
+<text x="646" y="315" font-family="Consolas,monospace" font-size="19" fill="#342a40">git commit -m "feito"</text>
+</svg>

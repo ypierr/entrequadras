@@ -12,7 +12,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .forms import CommentForm, MessageForm, PostForm, ProfileForm, RegisterForm, ReportForm
-from .models import DirectMessage, Follow, Member, Notification, Post, Report, Topic
+from .models import Comment, DirectMessage, Follow, Member, Notification, Post, Report, Topic
 
 
 def return_to(request, fallback):

@@ -238,3 +238,64 @@ label { display: block; font-weight: 710; margin-bottom: 4px; }
   .mobile-topics summary { font-weight: 720; font-size: .88rem; }
   .mobile-topics nav { display: flex; gap: 7px; flex-wrap: wrap; padding-top: 8px; }
 }
+
+
+/* Layout simples v2: conserva a paleta e todos os elementos interativos. */
+:root { --page: #f7f6f9; --line: #e3dfe8; --radius: 9px; }
+body { font-size: 14px; }
+.topbar { background: #251a35; }
+.topbar-inner { max-width: 1120px; grid-template-columns: 174px minmax(200px, 410px) 1fr; min-height: 60px; gap: 20px; padding-inline: 22px; }
+.brand { font-size: 21px; letter-spacing: -.025em; }
+.brand-mark { border-radius: 6px; width: 30px; height: 30px; }
+.global-search input { min-height: 37px; border-radius: 6px; background: #3d304e; }
+.layout { max-width: 1120px; grid-template-columns: 174px minmax(0, 1fr) 235px; gap: 20px; padding: 24px 22px; }
+.left-rail, .right-rail { top: 20px; }
+.main-nav { gap: 2px; }
+.main-nav a { padding: 9px 11px; border-radius: 6px; font-weight: 600; }
+.main-nav a.current { background: #ebe4f4; color: #503172; }
+.button { min-height: 38px; border-radius: 6px; font-weight: 650; }
+.button.small { border-radius: 5px; }
+.surface { border-radius: var(--radius); box-shadow: none; }
+.hero { display: block; min-height: 0; padding: 22px 23px; margin-bottom: 3px; background: #382653; border: 1px solid #4a3569; border-radius: 9px; }
+.hero-copy { max-width: none; }
+.hero-kicker { font-size: .68rem; letter-spacing: .09em; }
+.hero h1 { font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.035em; line-height: 1.2; margin: 5px 0 6px; }
+.hero p:last-child { max-width: none; font-size: .88rem; color: #f0e8fa; }
+.hero-art { display: none; }
+.tabs { margin: 6px 0 12px; gap: 22px; }
+.tabs a { padding: 10px 1px 9px; border-bottom-width: 2px; font-weight: 650; }
+.composer { padding: 13px 14px 10px; margin-bottom: 12px; }
+.composer-main textarea { min-height: 45px; }
+.post-list { gap: 11px; }
+.post { padding: 14px 15px 8px; }
+.post-body { margin: 9px 0; }
+.post-image { border-radius: 6px; }
+.post-list .post-image img { aspect-ratio: 2.4; }
+.topic-pill { border-radius: 5px; padding: 3px 7px; font-weight: 650; }
+.post-actions { gap: 7px; }
+.post-menu > div { border-radius: 6px; box-shadow: 0 6px 16px #26163817; }
+.side-card { padding: 13px; margin-bottom: 11px; }
+.side-card h2 { font-size: .95rem; font-weight: 700; }
+.topic-links a { padding: 6px 0; }
+.topic-hash { width: 25px; height: 25px; border-radius: 5px; }
+.profile-cover { height: 62px; background: #4f3670; border-radius: 8px 8px 0 0; }
+.profile-row .avatar { margin-top: -18px; }
+.page-heading h1, .profile-card h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.bubble { border-radius: 7px; }
+.icon-button, .unread-dot, .flashes { border-radius: 6px; }
+@media (max-width: 970px) {
+  .layout { grid-template-columns: 160px minmax(0, 1fr); }
+  .topbar-inner { grid-template-columns: 160px minmax(200px, 1fr) auto; }
+}
+@media (max-width: 660px) {
+  .layout { display: block; padding: 12px 12px 76px; }
+  .topbar-inner { display: flex; min-height: 57px; gap: 8px; padding: 0 12px; }
+  .brand { font-size: 19px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .hero { padding: 17px; border-radius: 8px; }
+  .hero h1 { font-size: 1.55rem; }
+  .hero p:last-child { max-width: none; }
+  .post { padding: 12px 12px 7px; }
+  .main-nav a { border-radius: 5px; }
+  .tabs { gap: 17px; }
+}

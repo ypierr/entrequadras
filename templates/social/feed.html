@@ -4,13 +4,12 @@
 {% if scope == 'salvos' %}
 <header class="page-heading"><h1>Salvos</h1><p>Publicações que você guardou para depois.</p></header>
 {% else %}
-<section class="hero">
+<section class="hero" aria-label="Boas-vindas ao Entrequadras">
   <div class="hero-copy">
-    <p class="hero-kicker">A REDE DO CAMPUS</p>
-    <h1>Vida entre<br>as aulas.</h1>
-    <p>Descubra o que acontece no campus, encontre gente e compartilhe suas ideias.</p>
+    <p class="hero-kicker">COMUNIDADE DO CAMPUS</p>
+    <h1>Seu espaço no campus</h1>
+    <p>Compartilhe ideias, acompanhe colegas e descubra novidades.</p>
   </div>
-  <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 <nav class="tabs" aria-label="Filtrar mural">
   <a class="{% if scope != 'seguindo' and scope != 'em-alta' %}selected{% endif %}" href="?{% if topic %}assunto={{ topic }}{% endif %}">Para você</a>

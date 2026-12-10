@@ -46,5 +46,8 @@ jobs:
       - name: Validar configuração de produção
         env:
           ENTREQUADRAS_DEBUG: "0"
-          ENTREQUADRAS_SECRET_KEY: "chave-de-teste-nao-utilizada-em-producao"
+          ENTREQUADRAS_SECRET_KEY: "ci-only-long-random-test-key-not-used-outside-automation-2026"
+          ENTREQUADRAS_HSTS_SECONDS: "31536000"
+          ENTREQUADRAS_HSTS_SUBDOMAINS: "1"
+          ENTREQUADRAS_HSTS_PRELOAD: "1"
         run: python manage.py check --deploy

@@ -17,7 +17,11 @@ if not SECRET_KEY:
     except FileExistsError:
         pass
     SECRET_KEY = key_path.read_text(encoding="ascii").strip()
-ALLOWED_HOSTS = os.environ.get("ENTREQUADRAS_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("ENTREQUADRAS_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+    if host.strip()
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
@@ -78,7 +82,13 @@ EMAIL_USE_TLS = os.environ.get("ENTREQUADRAS_EMAIL_TLS", "1") == "1"
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_SSL_REDIRECT = not DEBUG
+SECURE_HSTS_SECONDS = int(os.environ.get(
+    "ENTREQUADRAS_HSTS_SECONDS", "0" if DEBUG else "31536000"
+))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = os.environ.get("ENTREQUADRAS_HSTS_SUBDOMAINS", "0") == "1"
+SECURE_HSTS_PRELOAD = os.environ.get("ENTREQUADRAS_HSTS_PRELOAD", "0") == "1"
 SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
 X_FRAME_OPTIONS = "DENY"
 
 GOOGLE_CLIENT_ID = os.environ.get("ENTREQUADRAS_GOOGLE_CLIENT_ID", "")

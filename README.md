@@ -70,7 +70,7 @@ Veja os **[12 cenários de teste práticos](docs/CENARIOS-TESTE.md)** para compr
 
 ## Qualidade e execução
 
-A suíte agora cobre **15 testes automatizados** com verificação de permissões, exclusão de comentários, preparação dos exemplos e segurança de redirecionamento. O workflow [Testes do Entrequadras](.github/workflows/tests.yml) foi adicionado para rodar validações no GitHub Actions em novas alterações da `main` e pull requests (sujeito às permissões do repositório).
+A suíte agora cobre **18 testes automatizados** com verificação de permissões, exclusão de comentários, preparação dos exemplos e segurança de redirecionamento. O workflow [Testes do Entrequadras](.github/workflows/tests.yml) foi adicionado para rodar validações no GitHub Actions em novas alterações da `main` e pull requests (sujeito às permissões do repositório).
 
 A versão é um **protótipo acadêmico funcional em ambiente local**. Não inclui hospedagem pública, entrega automática de e-mail sem SMTP, login Google sem credenciais OAuth ou mensagens em tempo real. Antes de disponibilizar publicamente, é necessário configurar segurança de produção, hospedagem, backups, moderação e política de privacidade.
 

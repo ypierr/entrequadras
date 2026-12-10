@@ -60,7 +60,7 @@ O backend de e-mail local usa o console. Para um servidor SMTP, configure `ENTRE
 
 1. Testar o callback Google com credenciais próprias e validar a entrega real de e-mail.
 2. Evoluir a moderação com bloqueio de perfis, limites de uso e gerenciamento de conta.
-3. Preparar hospedagem, com banco gerenciado se necessário, armazenamento de mídia, HTTPS e backups. Configurar `ENTREQUADRAS_DEBUG=0`, `ENTREQUADRAS_SECRET_KEY` e `ENTREQUADRAS_HOSTS`.
+3. Preparar hospedagem, com banco gerenciado se necessário, armazenamento de mídia, HTTPS e backups. Configurar `ENTREQUADRAS_DEBUG=0`, `ENTREQUADRAS_SECRET_KEY` e `ENTREQUADRAS_HOSTS`. Em modo de produção, HSTS fica ativo por um ano por padrão. Só habilite `ENTREQUADRAS_HSTS_SUBDOMAINS=1` e `ENTREQUADRAS_HSTS_PRELOAD=1` depois de confirmar que todos os subdomínios também usam HTTPS de forma permanente.
 4. Avaliar Redis para ranking e processamento assíncrono caso o tráfego justifique a dependência.
 5. Avaliar atualização em tempo real para mensagens, com base no uso do protótipo.
 

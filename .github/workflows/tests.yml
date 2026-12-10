@@ -12,8 +12,12 @@ permissions:
 
 jobs:
   django:
-    name: Django e exemplos
+    name: Django e exemplos (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
     env:
       ENTREQUADRAS_DEBUG: "1"
       ENTREQUADRAS_SECRET_KEY: "chave-publica-apenas-para-testes-automatizados-na-ci"
@@ -25,10 +29,12 @@ jobs:
       - name: Preparar Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
           cache: pip
       - name: Instalar dependências
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Conferir dependências
+        run: python -m pip check
       - name: Validar Django
         run: python manage.py check
       - name: Checar migrações
@@ -37,3 +43,11 @@ jobs:
         run: python manage.py test -v 2
       - name: Validar arquivos estáticos
         run: python manage.py collectstatic --noinput --clear
+      - name: Validar configuração de produção
+        env:
+          ENTREQUADRAS_DEBUG: "0"
+          ENTREQUADRAS_SECRET_KEY: "ci-only-long-random-test-key-not-used-outside-automation-2026"
+          ENTREQUADRAS_HSTS_SECONDS: "31536000"
+          ENTREQUADRAS_HSTS_SUBDOMAINS: "1"
+          ENTREQUADRAS_HSTS_PRELOAD: "1"
+        run: python manage.py check --deploy
